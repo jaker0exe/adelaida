@@ -1,0 +1,50 @@
+@baseUrl = https://dell-coral-one.vercel.app
+
+### 1. Login con usuario válido
+# @name loginRequest
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "alumno1",
+  "password": "ClavePrueba123!"
+}
+
+### 2. Consultar información del usuario autenticado (/credenciales)
+@token = {{loginRequest.response.body.access_token}}
+
+GET {{baseUrl}}/credenciales
+Authorization: Bearer {{token}}
+
+### 3. Multiplicar dos matrices compatibles (/multiplica)
+POST {{baseUrl}}/multiplica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matriz_a": [
+    [1, 2, 3],
+    [4, 5, 6]
+  ],
+  "matriz_b": [
+    [7, 8],
+    [9, 10],
+    [11, 12]
+  ]
+}
+
+### 4. Ejemplo de error: matrices incompatibles (2x3 por 2x2)
+POST {{baseUrl}}/multiplica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matriz_a": [
+    [1, 2, 3],
+    [4, 5, 6]
+  ],
+  "matriz_b": [
+    [1, 2],
+    [3, 4]
+  ]
+}
